@@ -11,6 +11,12 @@
 </p>
 
 <p align="center">
+  <a href="https://logeshkumarsinfo.vercel.app">
+    <img src="https://img.shields.io/badge/🚀%20LIVE%20DEMO-Explore%20Portfolio-5A1E2B?style=for-the-badge&logo=vercel&logoColor=white" />
+  </a>
+</p>
+
+<p align="center">
   <a href="https://github.com/Phantom-dcode">
     <img src="https://img.shields.io/badge/GitHub-Phantom--dcode-181717?style=for-the-badge&logo=github" />
   </a>
