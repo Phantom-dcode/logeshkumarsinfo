@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logesh Kumar | AI/ML Engineer · Full-Stack Developer · Cloud Enthusiast</title>
+  <meta name="description" content="Cinematic 3D developer portfolio of Logesh Kumar M — Computer Science and Engineering (AI & ML) undergraduate building intelligent products, full-stack systems, and cloud infrastructure." />
+  <meta property="og:title" content="Logesh Kumar | Cinematic 3D Developer Portfolio" />
+  <meta property="og:description" content="Building intelligent products and meaningful digital experiences." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#0A0A12',
+            navy: '#0E1A2B',
+            indigoDeep: '#1A1A2E',
+            burgundy: '#5A1E2B',
+            oxblood: '#2B1B1E',
+            violetSoft: '#8b5cf6',
+            blueSoft: '#60a5fa',
+            silver: '#e2e8f0',
+            lavender: '#c4b5fd',
+            roseGlow: '#c0506b',
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --void: #0A0A12;
+      --navy: #0E1A2B;
+      --indigo-deep: #1A1A2E;
+      --burgundy: #5A1E2B;
+      --oxblood: #2B1B1E;
+      --violet-soft: #8b5cf6;
+      --blue-soft: #60a5fa;
+      --silver: #e2e8f0;
+      --lavender: #c4b5fd;
+      --rose-glow: #c0506b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background-color: var(--void);
+      color: var(--silver);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--void);
+      color: var(--silver);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Hide native cursor on desktop with custom cursor */
+    @media (hover: hover) and (pointer: fine) {
+      body.custom-cursor-on,
+      body.custom-cursor-on a,
+      body.custom-cursor-on button,
+      body.custom-cursor-on input,
+      body.custom-cursor-on textarea,
+      body.custom-cursor-on [role="button"] {
+        cursor: none !important;
+      }
+    }
+
+    /* Background WebGL Galaxy Canvas */
+    #galaxy-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Graceful CSS starfield fallback if WebGL fails */
+    body.webgl-fallback {
+      background:
+        radial-gradient(ellipse at 72% 28%, rgba(90, 30, 43, 0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 22% 72%, rgba(139, 92, 246, 0.18) 0%, transparent 52%),
+        radial-gradient(circle at 50% 50%, #1A1A2E 0%, #0E1A2B 45%, #0A0A12 100%);
+    }
+
+    .cosmic-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 42%, rgba(10, 10, 18, 0.72) 100%),
+        linear-gradient(180deg, rgba(10, 10, 18, 0.35) 0%, transparent 18%, transparent 82%, rgba(10, 10, 18, 0.78) 100%);
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #5A1E2B 0%, #c0506b 40%, #8b5cf6 78%, #60a5fa 100%);
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.6);
+      transition: width 0.08s linear;
+    }
+
+    /* Custom Desktop Cursor */
+    #cursor-dot,
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: #c4b5fd;
+      box-shadow: 0 0 10px rgba(196, 181, 253, 0.85);
+    }
+    #cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      background: rgba(139, 92, 246, 0.04);
+      transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.24s ease,
+                  background-color 0.24s ease,
+                  opacity 0.24s ease;
+    }
+    #cursor-ring.active {
+      width: 56px;
+      height: 56px;
+      border-color: rgba(192, 80, 107, 0.85);
+      background: rgba(90, 30, 43, 0.18);
+    }
+
+    /* Glassmorphism surfaces */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(26, 26, 46, 0.54) 0%, rgba(14, 26, 43, 0.44) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(196, 181, 253, 0.13);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .glass-nav {
+      background: rgba(10, 10, 18, 0.66);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(196, 181, 253, 0.15);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .glass-hover {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+    .glass-hover:hover {
+      border-color: rgba(192, 80, 107, 0.42);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 28px rgba(90, 30, 43, 0.25);
+    }
+
+    /* Subtle editorial gradient text */
+    .text-cosmic {
+      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 38%, #c4b5fd 72%, #c0506b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Magnetic transitions */
+    .magnetic {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Hero 3D Astrolabe Canvas Container */
+    #hero-3d-stage {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      position: relative;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    #hero-3d-stage.is-grabbing {
+      cursor: grabbing;
+    }
+    #hero-astrolabe-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    #hero-astrolabe-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 3D Technology Constellation Stage */
+    #constellation-stage {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      overflow: hidden;
+      border-radius: 2rem;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(90, 30, 43, 0.22) 0%, rgba(26, 26, 46, 0.32) 45%, rgba(10, 10, 18, 0.65) 100%);
+      border: 1px solid rgba(196, 181, 253, 0.14);
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6);
+    }
+    @media (max-width: 767px) {
+      #constellation-stage {
+        height: 400px;
+      }
+    }
+    #constellation-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .tech-node {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      will-change: transform, opacity;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .tech-node-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.72rem;
+      border-radius: 9999px;
+      background: rgba(14, 26, 43, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(196, 181, 253, 0.22);
+      color: #e2e8f0;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .tech-node:hover .tech-node-badge,
+    .tech-node.selected .tech-node-badge {
+      background: rgba(90, 30, 43, 0.65);
+      border-color: rgba(196, 181, 253, 0.78);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.45), 0 0 12px rgba(192, 80, 107, 0.35);
+      transform: scale(1.16);
+    }
+    .tech-node.dimmed {
+      pointer-events: none;
+    }
+
+    /* Project card spotlight */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(139, 92, 246, 0.14), rgba(90, 30, 43, 0.08) 42%, transparent 72%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+
+    /* Contact Cosmic Portal */
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spin-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulse-soft { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.08); opacity: 0.9; } }
+    .portal-outer { animation: spin-slow 34s linear infinite; }
+    .portal-inner { animation: spin-rev 22s linear infinite; }
+    .portal-core { animation: pulse-soft 5.5s ease-in-out infinite; }
+
+    /* Scroll line indicator */
+    @keyframes scroll-line {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      45% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+    .animate-scroll-line { animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+    /* Typewriter caret */
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .caret-blink { animation: blink 1s infinite; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0A12; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(192, 80, 107, 0.6); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-void text-silver antialiased selection:bg-burgundy selection:text-white">
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Fixed 3D Spiral Galaxy Background Canvas -->
+  <canvas id="galaxy-bg" aria-hidden="true"></canvas>
+  <div class="cosmic-vignette" aria-hidden="true"></div>
+
+  <!-- Custom Desktop Cursor -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Floating Glassmorphism Navigation Bar -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 flex justify-center pointer-events-none">
+    <nav class="glass-nav pointer-events-auto rounded-full px-3 py-2 sm:px-4 sm:py-2 flex items-center justify-between gap-3 max-w-6xl w-full" aria-label="Primary Navigation">
+      <!-- Brand Monogram -->
+      <a href="#home" class="magnetic flex items-center gap-2.5 pl-1 group" aria-label="Logesh Kumar Home">
+        <span class="w-8 h-8 rounded-full flex items-center justify-center border border-lavender/30 bg-gradient-to-br from-burgundy/80 to-indigoDeep text-white font-display font-bold text-xs tracking-wider group-hover:border-roseGlow/70 transition-colors">
+          LK
+        </span>
+        <span class="hidden sm:inline font-display text-xs font-semibold tracking-[0.2em] text-white/90 uppercase">Logesh</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div id="nav-links" class="hidden lg:flex items-center gap-0.5 relative">
+        <div id="nav-indicator" class="absolute top-0 bottom-0 rounded-full bg-white/10 border border-lavender/25 transition-all duration-300 ease-out pointer-events-none"></div>
+        <a href="#home" class="nav-link relative z-10 px-3 py-1.5 rounded-full text-xs font-medium text-white transition-colors">Home</a>
+        <a href="#tech-galaxy" class="nav-link relative z-10 px-3 py-1.5 rounded-full text-xs font-medium text-silver/70 hover:text-white transition-colors">Tech Galaxy</a>
+        <a href="#about" class="nav-link relative z-10 px-3 py-1.5 rounded-full text-xs font-medium text-silver/70 hover:text-white transition-colors">About</a>
+        <a href="#projects" class="nav-link relative z-10 px-3 py-1.5 rounded-full text-xs font-medium text-silver/70 hover:text-white transition-colors">Projects</a>
+        <a href="#experience" class="nav-link relative z-10 px-3 py-1.5 rounded-full text-xs font-medium text-silver/70 hover:text-white transition-colors">Experience</a>
+        <a href="#achievements" class="nav-link relative z-10 px-3 py-1.5 rounded-full text-xs font-medium text-silver/70 hover:text-white transition-colors">Achievements</a>
+        <a href="#certifications" class="nav-link relative z-10 px-3 py-1.5 rounded-full text-xs font-medium text-silver/70 hover:text-white transition-colors">Certifications</a>
+        <a href="#contact" class="nav-link relative z-10 px-3 py-1.5 rounded-full text-xs font-medium text-silver/70 hover:text-white transition-colors">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-full text-silver hover:text-white hover:bg-white/10 transition-colors" aria-label="Toggle Menu" aria-expanded="false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-40 hidden lg:hidden">
+    <div id="mobile-backdrop" class="absolute inset-0 bg-void/80 backdrop-blur-md"></div>
+    <div class="absolute top-20 left-4 right-4 glass-panel rounded-3xl p-5 flex flex-col gap-1">
+      <a href="#home" class="mobile-link px-4 py-2.5 rounded-xl text-sm text-white hover:bg-white/10">Home</a>
+      <a href="#tech-galaxy" class="mobile-link px-4 py-2.5 rounded-xl text-sm text-silver hover:text-white hover:bg-white/10">Tech Galaxy</a>
+      <a href="#about" class="mobile-link px-4 py-2.5 rounded-xl text-sm text-silver hover:text-white hover:bg-white/10">About</a>
+      <a href="#projects" class="mobile-link px-4 py-2.5 rounded-xl text-sm text-silver hover:text-white hover:bg-white/10">Projects</a>
+      <a href="#experience" class="mobile-link px-4 py-2.5 rounded-xl text-sm text-silver hover:text-white hover:bg-white/10">Experience</a>
+      <a href="#education" class="mobile-link px-4 py-2.5 rounded-xl text-sm text-silver hover:text-white hover:bg-white/10">Education</a>
+      <a href="#achievements" class="mobile-link px-4 py-2.5 rounded-xl text-sm text-silver hover:text-white hover:bg-white/10">Achievements</a>
+      <a href="#certifications" class="mobile-link px-4 py-2.5 rounded-xl text-sm text-silver hover:text-white hover:bg-white/10">Certifications</a>
+      <a href="#contact" class="mobile-link px-4 py-2.5 rounded-xl text-sm text-silver hover:text-white hover:bg-white/10">Contact</a>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION (Abstract 3D Celestial Astrolabe — NO user photo) -->
+    <section id="home" class="relative min-h-screen flex items-center px-5 sm:px-8 lg:px-14 pt-28 pb-20">
+      <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+        <!-- Left Typography -->
+        <div class="lg:col-span-7 flex flex-col items-start text-left order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-roseGlow opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-roseGlow"></span>
+            </span>
+            <span class="font-mono text-[11px] tracking-[0.16em] text-lavender uppercase">Available for Internships &amp; Collabs</span>
+          </div>
+
+          <h1 class="font-display font-bold text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] leading-[0.94] tracking-tight text-cosmic uppercase">
+            logeshkumar'sinfo
+          </h1>
+
+          <!-- Cycling Role Typewriter Subtitle -->
+          <div class="mt-5 min-h-[1.75rem] flex items-center font-mono text-xs sm:text-sm tracking-[0.16em] text-lavender uppercase whitespace-nowrap overflow-hidden">
+            <span id="typewriter-role">AI/ML Engineer</span>
+            <span class="caret-blink ml-1 inline-block w-1.5 h-4 bg-roseGlow shrink-0"></span>
+          </div>
+
+          <p class="mt-4 font-mono text-[11px] tracking-[0.15em] text-silver/55 uppercase">
+            AI/ML Engineer · Full-Stack Developer · Cloud Computing Enthusiast · Freelancer
+          </p>
+
+          <p class="mt-5 text-base sm:text-lg text-silver/85 max-w-xl leading-relaxed font-light">
+            &ldquo;Building intelligent products and meaningful digital experiences.&rdquo;
+          </p>
+
+          <!-- Magnetic CTA Buttons -->
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#projects" class="magnetic group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-burgundy via-[#471c2b] to-indigoDeep border border-roseGlow/40 text-white font-display text-sm font-medium tracking-wide shadow-[0_12px_32px_rgba(90,30,43,0.42)] hover:border-lavender/70 transition-all">
+              <span>Explore My Work</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>
+
+            <button type="button" id="resume-btn-hero" class="magnetic inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full glass-panel text-silver hover:text-white hover:border-lavender/45 font-display text-sm font-medium tracking-wide transition-all">
+              <svg class="w-4 h-4 text-lavender" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+              </svg>
+              <span>Download Resume</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Prominent 3D Celestial Astrolabe Centerpiece -->
+        <div class="lg:col-span-5 order-1 lg:order-2 flex items-center justify-center">
+          <div id="hero-3d-stage" class="w-full max-w-[460px] aspect-square relative">
+            <canvas id="hero-astrolabe-canvas" aria-label="Interactive 3D celestial astrolabe"></canvas>
+            <div class="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-burgundy/20 via-transparent to-violetSoft/15 blur-3xl -z-10"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <a href="#tech-galaxy" class="hidden sm:flex flex-col items-center gap-2 absolute bottom-7 left-1/2 -translate-x-1/2 text-silver/55 hover:text-white transition-colors" aria-label="Scroll to Technology Constellation">
+        <span class="font-mono text-[10px] tracking-[0.26em] uppercase">Scroll</span>
+        <span class="w-px h-10 bg-white/15 relative overflow-hidden">
+          <span class="absolute inset-0 bg-gradient-to-b from-roseGlow to-violetSoft animate-scroll-line"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- 2. SIGNATURE SECTION — 3D TECHNOLOGY CONSTELLATION -->
+    <section id="tech-galaxy" class="relative py-24 sm:py-32 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs tracking-[0.26em] text-lavender uppercase mb-3">01 / Signature Experience</p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+              Technology <span class="text-cosmic">Constellation.</span>
+            </h2>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <p class="text-sm text-silver/70 max-w-sm">
+              Orbit through the stack in 3D space. Hover to illuminate, move your cursor to shift perspective, or click any node to inspect its role.
+            </p>
+            <button type="button" id="toggle-constellation-view" class="md:hidden self-start px-4 py-2 rounded-full glass-panel text-xs font-mono text-lavender">
+              Switch to Chip View
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="tech-filters" class="reveal flex flex-wrap gap-2 mb-8"></div>
+
+        <!-- Interactive 3D Floating Constellation Canvas -->
+        <div id="constellation-stage" class="reveal">
+          <canvas id="constellation-lines" aria-hidden="true"></canvas>
+          <div id="constellation-nodes" class="absolute inset-0"></div>
+
+          <!-- Floating Hover Tooltip -->
+          <div id="tech-tooltip" class="pointer-events-none fixed z-50 hidden px-3 py-1.5 rounded-full glass-nav border border-lavender/35 text-xs font-mono text-white shadow-xl">
+            <span id="tech-tooltip-name"></span>
+            <span class="text-roseGlow mx-1.5">·</span>
+            <span id="tech-tooltip-cat" class="text-lavender"></span>
+          </div>
+        </div>
+
+        <!-- Mobile Toggleable Compact Chip Grid -->
+        <div id="tech-chip-view" class="hidden mt-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+
+        <!-- Selected Technology Detail Card -->
+        <div id="tech-detail-card" class="reveal mt-6 glass-panel rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-lavender/20">
+          <div class="flex items-start gap-4">
+            <div id="tech-detail-icon" class="w-12 h-12 rounded-2xl flex items-center justify-center border border-lavender/30 bg-void/70 font-mono text-sm font-bold text-white shrink-0">
+              PY
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                <h3 id="tech-detail-name" class="font-display font-bold text-xl text-white">Python</h3>
+                <span id="tech-detail-cat" class="font-mono text-[10px] tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-burgundy/45 border border-roseGlow/30 text-lavender">Programming</span>
+              </div>
+              <p id="tech-detail-desc" class="text-sm text-silver/80 leading-relaxed max-w-2xl">
+                Primary language for AI/ML pipelines, Scikit-learn modeling, Flask/FastAPI backend services, and automation workflows.
+              </p>
+            </div>
+          </div>
+          <span class="font-mono text-[11px] text-silver/45 whitespace-nowrap self-end sm:self-center">Click any node above</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ("Beyond the Code") -->
+    <section id="about" class="relative py-24 sm:py-32 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs tracking-[0.26em] text-lavender uppercase mb-3">02 / Introduction</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+            Beyond the <span class="text-cosmic">Code.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Clean Minimal Profile Card -->
+          <div class="reveal lg:col-span-5 glass-panel rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between gap-4 pb-6 border-b border-white/10">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-burgundy/80 via-indigoDeep to-navy border border-lavender/30 flex items-center justify-center shadow-[0_8px_24px_rgba(90,30,43,0.35)] shrink-0">
+                    <span class="font-display font-bold text-base tracking-wider text-white">LK</span>
+                  </div>
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white leading-tight">Logesh Kumar M</h3>
+                    <p class="font-mono text-[11px] text-lavender mt-0.5">B.E. CSE (AI &amp; ML)</p>
+                  </div>
+                </div>
+                <span class="relative flex h-2.5 w-2.5 shrink-0" title="Active Undergraduate">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-roseGlow opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-roseGlow"></span>
+                </span>
+              </div>
+
+              <div class="mt-6 space-y-3">
+                <div class="p-3.5 rounded-2xl bg-void/50 border border-white/8 flex items-center justify-between gap-3">
+                  <span class="font-mono text-[10px] text-lavender uppercase tracking-wider shrink-0">Institution</span>
+                  <span class="text-xs sm:text-sm text-white font-medium text-right">KPRIET, Coimbatore</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-void/50 border border-white/8 flex items-center justify-between gap-3">
+                  <span class="font-mono text-[10px] text-lavender uppercase tracking-wider shrink-0">Focus</span>
+                  <span class="text-xs sm:text-sm text-white font-medium text-right">AI/ML · Cloud · Web</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-void/50 border border-white/8 flex items-center justify-between gap-3">
+                  <span class="font-mono text-[10px] text-lavender uppercase tracking-wider shrink-0">Batch</span>
+                  <span class="text-xs sm:text-sm text-silver font-medium text-right">2025 – 2029</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-silver/60">
+              <span>Based in Tamil Nadu, India</span>
+              <span class="text-lavender">Open to Build</span>
+            </div>
+          </div>
+
+          <!-- Editorial Introduction Text & Pillars -->
+          <div class="reveal lg:col-span-7 glass-panel rounded-[2rem] p-7 sm:p-11 flex flex-col justify-between">
+            <div class="space-y-5 text-base sm:text-lg text-silver/88 leading-[1.72] font-light">
+              <p>
+                I am a Computer Science and Engineering undergraduate specializing in Artificial Intelligence and Machine Learning at KPR Institute of Engineering and Technology. I enjoy building practical software products that combine intelligent systems, full-stack engineering, and cloud technologies.
+              </p>
+              <p class="text-silver/75">
+                From emergency response infrastructure to AI-powered applications, I focus on turning ideas into functional digital products.
+              </p>
+            </div>
+
+            <div class="mt-9 flex flex-wrap gap-3">
+              <span class="px-4 py-2 rounded-full bg-burgundy/35 border border-roseGlow/30 text-xs font-mono text-white">AI/ML</span>
+              <span class="px-4 py-2 rounded-full bg-indigoDeep/75 border border-violetSoft/35 text-xs font-mono text-lavender">Full-Stack Development</span>
+              <span class="px-4 py-2 rounded-full bg-navy/85 border border-blueSoft/30 text-xs font-mono text-silver">Cloud Computing</span>
+              <span class="px-4 py-2 rounded-full bg-oxblood/75 border border-lavender/25 text-xs font-mono text-silver">Product Development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS — INTERACTIVE 3D SHOWCASE -->
+    <section id="projects" class="relative py-24 sm:py-32 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="font-mono text-xs tracking-[0.26em] text-lavender uppercase mb-3">03 / Selected Work</p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+              Featured <span class="text-cosmic">Projects.</span>
+            </h2>
+          </div>
+          <a href="https://github.com/Phantom-dcode" target="_blank" rel="noopener noreferrer" class="magnetic self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-panel text-xs font-mono text-lavender hover:text-white hover:border-lavender/45 transition-all">
+            <span>Explore More Projects</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Primary Projects Grid (populated by initProjects) -->
+        <div id="primary-projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Additional Projects -->
+        <div class="reveal mt-12">
+          <p class="font-mono text-[11px] tracking-[0.22em] text-silver/55 uppercase mb-4">Additional Projects</p>
+          <div id="additional-projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE TIMELINE -->
+    <section id="experience" class="relative py-20 sm:py-28 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs tracking-[0.26em] text-lavender uppercase mb-3">04 / Journey</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+            <span class="text-cosmic">Experience.</span>
+          </h2>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 border-l border-lavender/20 space-y-8">
+          <article class="reveal glass-panel glass-hover rounded-3xl p-7 relative">
+            <span class="w-3 h-3 rounded-full bg-roseGlow border-2 border-void shadow-[0_0_12px_rgba(192,80,107,0.8)] absolute -left-[30px] sm:-left-[38px] top-8"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-xl text-white">Cloud Computing Intern</h3>
+              <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-burgundy/45 border border-roseGlow/35 text-lavender">24 June 2026 – 24 July 2026</span>
+            </div>
+            <p class="font-mono text-xs text-lavender mb-4">Codec Technologies Pvt. Ltd. · Online (AICTE &amp; ICAC Approved)</p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-silver/82">
+              <li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-roseGlow shrink-0"></span><span>AWS IAM users, roles, policies, and MFA.</span></li>
+              <li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-roseGlow shrink-0"></span><span>EC2 deployment &amp; security groups.</span></li>
+              <li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-roseGlow shrink-0"></span><span>S3 storage, bucket policies, and versioning.</span></li>
+              <li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-roseGlow shrink-0"></span><span>CloudFront CDN caching &amp; CORS settings.</span></li>
+              <li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-roseGlow shrink-0"></span><span>Node.js application deployment using PM2.</span></li>
+              <li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-roseGlow shrink-0"></span><span>Practical end-to-end deployment workflows.</span></li>
+            </ul>
+          </article>
+
+          <article class="reveal glass-panel glass-hover rounded-3xl p-7 relative">
+            <span class="w-3 h-3 rounded-full bg-violetSoft border-2 border-void shadow-[0_0_12px_rgba(139,92,246,0.8)] absolute -left-[30px] sm:-left-[38px] top-8"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-xl text-white">Full-Stack &amp; Hackathon Product Development</h3>
+              <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-indigoDeep/75 border border-violetSoft/35 text-lavender">Multiple Hackathons</span>
+            </div>
+            <ul class="space-y-2 text-sm text-silver/82 mt-3">
+              <li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-violetSoft shrink-0"></span><span>Built end-to-end web and AI product prototypes.</span></li>
+              <li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-violetSoft shrink-0"></span><span>Worked in 5-hour, 24-hour, and 36-hour challenge formats.</span></li>
+              <li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-violetSoft shrink-0"></span><span>Collaborated on functional product demonstrations across frontend, backend integration, and AI-assisted features.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EDUCATION -->
+    <section id="education" class="relative py-20 sm:py-28 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs tracking-[0.26em] text-lavender uppercase mb-3">05 / Academics</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+            <span class="text-cosmic">Education.</span>
+          </h2>
+        </div>
+
+        <article class="reveal glass-panel glass-hover rounded-3xl p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-lavender/20">
+          <div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">
+              B.E. Computer Science and Engineering — AI &amp; Machine Learning
+            </h3>
+            <p class="font-mono text-xs sm:text-sm text-lavender mt-2">
+              KPR Institute of Engineering and Technology, Coimbatore
+            </p>
+          </div>
+          <span class="self-start sm:self-center font-mono text-xs px-4 py-1.5 rounded-full bg-navy/85 border border-blueSoft/35 text-silver whitespace-nowrap">
+            2025 – 2029 · Pursuing
+          </span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. ACHIEVEMENTS -->
+    <section id="achievements" class="relative py-20 sm:py-28 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs tracking-[0.26em] text-lavender uppercase mb-3">06 / Recognition</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+            Research &amp; <span class="text-cosmic">Achievements.</span>
+          </h2>
+        </div>
+
+        <!-- Featured International Research Paper Card -->
+        <article class="reveal glass-panel rounded-[2rem] p-7 sm:p-10 border border-roseGlow/35 relative overflow-hidden">
+          <div class="absolute inset-0 pointer-events-none opacity-[0.07]" style="background-image: linear-gradient(to right, #c4b5fd 1px, transparent 1px), linear-gradient(to bottom, #c4b5fd 1px, transparent 1px); background-size: 32px 32px;"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-start gap-7">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-burgundy/80 to-indigoDeep border border-roseGlow/45 flex items-center justify-center shrink-0 shadow-[0_0_28px_rgba(90,30,43,0.4)]">
+              <svg class="w-7 h-7 text-lavender" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-burgundy/55 border border-roseGlow/40 text-white">Featured Research</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white leading-snug mb-3">
+                International-Level Research Paper Selection &amp; Presentation
+              </h3>
+              <p class="text-sm sm:text-base text-silver/85 leading-relaxed max-w-3xl mb-6">
+                My research paper on Large Language Model (LLM) Quantization, covering techniques such as GPTQ, AWQ, and SmoothQuant, was selected and presented at an international-level research event.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-void/65 border border-lavender/25 text-lavender">LLM Quantization</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-void/65 border border-roseGlow/30 text-silver">GPTQ</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-void/65 border border-violetSoft/30 text-silver">AWQ</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-void/65 border border-blueSoft/30 text-silver">SmoothQuant</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Single Concise Supporting Statement -->
+        <div class="reveal mt-6 glass-panel rounded-2xl p-6 sm:px-8 border border-white/10 flex items-start gap-4">
+          <span class="mt-1.5 w-2 h-2 rounded-full bg-violetSoft shrink-0 shadow-[0_0_10px_rgba(139,92,246,0.7)]"></span>
+          <p class="text-sm sm:text-base text-silver/82 leading-relaxed">
+            Participated in numerous technical and non-technical events, including paper presentations, project presentations, problem-solving competitions, and hackathons, along with winning cash prizes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CERTIFICATIONS -->
+    <section id="certifications" class="relative py-20 sm:py-28 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs tracking-[0.26em] text-lavender uppercase mb-3">07 / Verified Learning</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+            <span class="text-cosmic">Certifications.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Fortinet (2) -->
+          <div class="reveal glass-panel glass-hover rounded-3xl p-7 flex flex-col">
+            <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-burgundy/40 border border-roseGlow/35 flex items-center justify-center text-roseGlow shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5.25-3.5 9.74-8 11-4.5-1.26-8-5.75-8-11V7l8-4z" />
+                  </svg>
+                </span>
+                <span class="font-display font-bold text-xl text-white">Fortinet</span>
+              </div>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-burgundy/40 border border-roseGlow/30 text-silver">2</span>
+            </div>
+            <ul class="space-y-3 text-sm text-silver/88">
+              <li class="p-3 rounded-xl bg-void/45 border border-white/8 flex items-start gap-2.5 hover:border-roseGlow/40 transition-colors">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseGlow shrink-0"></span>
+                <span>NSE 1 – Introduction to Next Generation Firewall</span>
+              </li>
+              <li class="p-3 rounded-xl bg-void/45 border border-white/8 flex items-start gap-2.5 hover:border-roseGlow/40 transition-colors">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-roseGlow shrink-0"></span>
+                <span>NSE 2 – Cybersecurity and Cloud Fundamentals</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MongoDB (5) -->
+          <div class="reveal glass-panel glass-hover rounded-3xl p-7 flex flex-col">
+            <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-indigoDeep/80 border border-violetSoft/35 flex items-center justify-center text-lavender shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C9.5 6 7 9.2 7 13a5 5 0 0010 0c0-3.8-2.5-7-5-11zm0 16v4" />
+                  </svg>
+                </span>
+                <span class="font-display font-bold text-xl text-white">MongoDB</span>
+              </div>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-indigoDeep/80 border border-violetSoft/30 text-lavender">5</span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-silver/88">
+              <li class="p-3 rounded-xl bg-void/45 border border-white/8 flex items-start gap-2.5 hover:border-violetSoft/40 transition-colors">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-violetSoft shrink-0"></span>
+                <span>MongoDB Basics for Students</span>
+              </li>
+              <li class="p-3 rounded-xl bg-void/45 border border-white/8 flex items-start gap-2.5 hover:border-violetSoft/40 transition-colors">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-violetSoft shrink-0"></span>
+                <span>Search with MongoDB</span>
+              </li>
+              <li class="p-3 rounded-xl bg-void/45 border border-white/8 flex items-start gap-2.5 hover:border-violetSoft/40 transition-colors">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-violetSoft shrink-0"></span>
+                <span>Building AI-Powered Search with MongoDB</span>
+              </li>
+              <li class="p-3 rounded-xl bg-void/45 border border-white/8 flex items-start gap-2.5 hover:border-violetSoft/40 transition-colors">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-violetSoft shrink-0"></span>
+                <span>Agility and Velocity</span>
+              </li>
+              <li class="p-3 rounded-xl bg-void/45 border border-white/8 flex items-start gap-2.5 hover:border-violetSoft/40 transition-colors">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-violetSoft shrink-0"></span>
+                <span>Building AI Agents with MongoDB</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Codec Technologies (1) -->
+          <div class="reveal glass-panel glass-hover rounded-3xl p-7 flex flex-col">
+            <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-navy/90 border border-blueSoft/35 flex items-center justify-center text-blueSoft shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M12 12v9m0 0l-3-3m3 3l3-3" />
+                  </svg>
+                </span>
+                <span class="font-display font-bold text-xl text-white">Codec Technologies</span>
+              </div>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-navy/90 border border-blueSoft/30 text-silver">1</span>
+            </div>
+            <ul class="space-y-3 text-sm text-silver/88">
+              <li class="p-3 rounded-xl bg-void/45 border border-white/8 flex items-start gap-2.5 hover:border-blueSoft/40 transition-colors">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blueSoft shrink-0"></span>
+                <span>Cloud Computing Internship Completion</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. DIGITAL UNIVERSE -->
+    <section class="relative py-16 sm:py-24 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs tracking-[0.26em] text-lavender uppercase mb-3">08 / Profiles</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight">
+            Find Me Across the <span class="text-cosmic">Digital Universe.</span>
+          </h2>
+        </div>
+
+        <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://github.com/Phantom-dcode" target="_blank" rel="noopener noreferrer" class="magnetic glass-panel glass-hover rounded-2xl p-5 flex items-center gap-3.5 text-left group">
+            <span class="w-10 h-10 rounded-xl bg-void/70 border border-white/10 flex items-center justify-center text-white group-hover:border-lavender/50">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.04.13 3 .4c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <p class="font-display font-semibold text-sm text-white">GitHub</p>
+              <p class="font-mono text-[11px] text-silver/60 truncate">Phantom-dcode</p>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/logesh-kumar-7a2a2535b/" target="_blank" rel="noopener noreferrer" class="magnetic glass-panel glass-hover rounded-2xl p-5 flex items-center gap-3.5 text-left group">
+            <span class="w-10 h-10 rounded-xl bg-void/70 border border-white/10 flex items-center justify-center text-blueSoft group-hover:border-blueSoft/50">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <p class="font-display font-semibold text-sm text-white">LinkedIn</p>
+              <p class="font-mono text-[11px] text-silver/60 truncate">logesh-kumar</p>
+            </div>
+          </a>
+
+          <a href="https://www.hackerrank.com/profile/blklogesh81" target="_blank" rel="noopener noreferrer" class="magnetic glass-panel glass-hover rounded-2xl p-5 flex items-center gap-3.5 text-left group">
+            <span class="w-10 h-10 rounded-xl bg-void/70 border border-white/10 flex items-center justify-center text-lavender group-hover:border-violetSoft/50 font-mono font-bold text-xs">
+              HR
+            </span>
+            <div class="min-w-0">
+              <p class="font-display font-semibold text-sm text-white">HackerRank</p>
+              <p class="font-mono text-[11px] text-silver/60 truncate">blklogesh81</p>
+            </div>
+          </a>
+
+          <a id="internshala-profile-link" href="#internshala-config" class="magnetic glass-panel glass-hover rounded-2xl p-5 flex items-center gap-3.5 text-left group">
+            <span class="w-10 h-10 rounded-xl bg-void/70 border border-white/10 flex items-center justify-center text-blueSoft group-hover:border-blueSoft/50">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 7h6v6" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="font-display font-semibold text-sm text-white">Internshala</p>
+              <p class="font-mono text-[11px] text-silver/60 truncate">Profile</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT SECTION -->
+    <section id="contact" class="relative py-24 sm:py-32 px-5 sm:px-8 lg:px-14 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Portal Visual & Direct Contact Options -->
+        <div class="reveal lg:col-span-5 text-center lg:text-left">
+          <div class="relative w-44 h-44 mx-auto lg:mx-0 mb-8 flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <div class="portal-core absolute inset-0 rounded-full bg-gradient-to-tr from-burgundy/60 via-violetSoft/35 to-blueSoft/20 blur-2xl"></div>
+            <div class="portal-outer absolute inset-0 rounded-full border border-lavender/30 border-t-roseGlow/80"></div>
+            <div class="portal-inner absolute inset-3.5 rounded-full border border-burgundy/75 border-b-violetSoft/80"></div>
+            <div class="relative w-24 h-24 rounded-full bg-void border border-white/10 shadow-[inset_0_0_32px_rgba(90,30,43,0.65)] flex items-center justify-center">
+              <span class="font-display font-bold text-xl tracking-widest text-cosmic">LK</span>
+            </div>
+          </div>
+
+          <p class="font-mono text-xs tracking-[0.26em] text-lavender uppercase mb-3">09 / Contact</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-[1.12] tracking-tight">
+            Have an Idea? <span class="text-cosmic">Let&rsquo;s Build Something Extraordinary.</span>
+          </h2>
+
+          <!-- Direct Phone Call & WhatsApp Contact Cards -->
+          <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 text-left">
+            <a href="tel:+919524942757" class="magnetic glass-panel glass-hover rounded-2xl p-4 flex items-center gap-3.5 group">
+              <span class="w-10 h-10 rounded-xl bg-burgundy/40 border border-roseGlow/35 flex items-center justify-center text-roseGlow shrink-0 group-hover:border-roseGlow/70">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="font-display font-semibold text-sm text-white">Logesh Kumar</p>
+                <p class="font-mono text-[11px] text-silver/65 truncate">+91 95249 42757 · Tap to call</p>
+              </div>
+            </a>
+
+            <a href="https://wa.me/919524942757?text=Hi%20Logesh%20Kumar%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20know%20more%20about%20your%20work." target="_blank" rel="noopener noreferrer" class="magnetic glass-panel glass-hover rounded-2xl p-4 flex items-center gap-3.5 group">
+              <span class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-400 shrink-0 group-hover:border-emerald-400/70">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.004 2C6.486 2 2 6.485 2 12c0 1.765.462 3.49 1.339 5.008L2 22l5.134-1.347A9.954 9.954 0 0012.004 22c5.518 0 10.004-4.486 10.004-10S17.522 2 12.004 2z"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="font-display font-semibold text-sm text-white">Logesh Kumar</p>
+                <p class="font-mono text-[11px] text-silver/65 truncate">Chat on WhatsApp</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <button type="button" id="copy-email-btn" class="magnetic inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-panel text-xs font-mono text-white hover:border-lavender/50 transition-all">
+              <svg class="w-3.5 h-3.5 text-roseGlow" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              <span>Copy Email Address</span>
+            </button>
+            <button type="button" id="resume-btn-contact" class="magnetic inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-panel text-xs font-mono text-silver hover:text-white hover:border-lavender/45 transition-all">
+              <span>Download Resume</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Functional Mailto Contact Form -->
+        <div class="reveal lg:col-span-7">
+          <form id="contact-form" class="glass-panel rounded-[2rem] p-7 sm:p-9 space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="c-name" class="block font-mono text-[11px] uppercase tracking-wider text-lavender mb-1.5">Name</label>
+                <input id="c-name" type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-void/65 border border-white/10 text-sm text-white placeholder:text-silver/35 focus:outline-none focus:border-violetSoft/65 transition-colors" />
+              </div>
+              <div>
+                <label for="c-email" class="block font-mono text-[11px] uppercase tracking-wider text-lavender mb-1.5">Email</label>
+                <input id="c-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-void/65 border border-white/10 text-sm text-white placeholder:text-silver/35 focus:outline-none focus:border-violetSoft/65 transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="c-subject" class="block font-mono text-[11px] uppercase tracking-wider text-lavender mb-1.5">Subject</label>
+              <input id="c-subject" type="text" required placeholder="Internship / Collaboration / Project" class="w-full px-4 py-3 rounded-xl bg-void/65 border border-white/10 text-sm text-white placeholder:text-silver/35 focus:outline-none focus:border-violetSoft/65 transition-colors" />
+            </div>
+
+            <div>
+              <label for="c-message" class="block font-mono text-[11px] uppercase tracking-wider text-lavender mb-1.5">Message</label>
+              <textarea id="c-message" rows="4" required placeholder="Share your idea or opportunity..." class="w-full px-4 py-3 rounded-xl bg-void/65 border border-white/10 text-sm text-white placeholder:text-silver/35 focus:outline-none focus:border-violetSoft/65 transition-colors resize-none"></textarea>
+            </div>
+
+            <p id="c-error" class="hidden text-xs text-roseGlow"></p>
+
+            <button type="submit" class="magnetic w-full py-3.5 rounded-full bg-gradient-to-r from-burgundy via-[#471c2b] to-indigoDeep border border-roseGlow/40 text-white font-display text-sm font-medium tracking-wide hover:border-lavender/70 transition-all">
+              Open in Email Client
+            </button>
+
+            <p class="text-[11px] text-silver/50 text-center leading-relaxed">
+              Direct <code class="font-mono text-lavender/80">mailto:blklogesh81@gmail.com</code> dispatch is active until a backend email API is configured.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-9 px-5 sm:px-8 lg:px-14">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver/55">
+      <p>&copy; <span id="footer-year"></span> Logesh Kumar M. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#tech-galaxy" class="hover:text-white transition-colors">Tech Galaxy</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CASE STUDY MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 sm:p-6">
+    <div id="project-modal-backdrop" class="absolute inset-0 bg-void/80 backdrop-blur-md"></div>
+    <div class="relative glass-panel rounded-[2rem] max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-9 z-10 border border-lavender/25">
+      <button type="button" id="project-modal-close" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-silver hover:text-white transition-colors" aria-label="Close modal">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="glass-nav rounded-full px-5 py-2.5 flex items-center gap-2.5 text-xs font-medium text-white border border-roseGlow/40">
+      <span class="w-2 h-2 rounded-full bg-roseGlow"></span>
+      <span id="toast-text">Notification</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // -------------------- CONFIG --------------------
+    const INTERNSHALA_PROFILE_URL = ""; // TODO: Set exact Internshala profile URL
+
+    // -------------------- DATA --------------------
+    const TECH_STACK = [
+      // Programming
+      { name: 'Python', cat: 'Programming', abbr: 'Py', color: '#60a5fa', desc: 'Core language for AI/ML modeling, Scikit-learn, Flask/FastAPI backends, and automation.' },
+      { name: 'Java', cat: 'Programming', abbr: 'Jv', color: '#c0506b', desc: 'Object-oriented programming, data structures, and foundational backend engineering.' },
+      { name: 'C', cat: 'Programming', abbr: 'C', color: '#94a3b8', desc: 'Low-level systems programming, memory fundamentals, and algorithmic problem solving.' },
+      { name: 'C++', cat: 'Programming', abbr: 'C+', color: '#60a5fa', desc: 'High-performance competitive programming and object-oriented algorithms.' },
+      { name: 'JavaScript', cat: 'Programming', abbr: 'JS', color: '#c4b5fd', desc: 'Interactive web interfaces, async API integration, and full-stack application logic.' },
+      { name: 'TypeScript', cat: 'Programming', abbr: 'TS', color: '#60a5fa', desc: 'Type-safe frontend and backend codebases with maintainable interfaces.' },
+      { name: 'SQL', cat: 'Programming', abbr: 'SQ', color: '#8b5cf6', desc: 'Relational schema design, querying, indexing, and structured data management.' },
+
+      // Frontend
+      { name: 'React', cat: 'Frontend', abbr: 'Re', color: '#60a5fa', desc: 'Component-driven UI engineering for dashboards, SaaS platforms, and interactive apps.' },
+      { name: 'Vite', cat: 'Frontend', abbr: 'Vi', color: '#8b5cf6', desc: 'Fast development server and optimized production bundling for React apps.' },
+      { name: 'Tailwind CSS', cat: 'Frontend', abbr: 'TW', color: '#60a5fa', desc: 'Utility-first styling system for clean, responsive, and modern design systems.' },
+      { name: 'HTML5', cat: 'Frontend', abbr: 'H5', color: '#c0506b', desc: 'Semantic, accessible document architecture across responsive viewports.' },
+      { name: 'Framer Motion', cat: 'Frontend', abbr: 'FM', color: '#c4b5fd', desc: 'Choreographed UI transitions, layout animations, and interactive micro-motion.' },
+
+      // Backend
+      { name: 'Node.js', cat: 'Backend', abbr: 'Nd', color: '#8b5cf6', desc: 'Event-driven JavaScript runtime powering scalable API services and PM2 deployments.' },
+      { name: 'Express.js', cat: 'Backend', abbr: 'Ex', color: '#e2e8f0', desc: 'Lightweight REST API routing, middleware pipelines, and JWT auth integration.' },
+      { name: 'Flask', cat: 'Backend', abbr: 'Fl', color: '#e2e8f0', desc: 'Minimal Python web framework for serving ML models like EduPredict AI.' },
+      { name: 'FastAPI', cat: 'Backend', abbr: 'FA', color: '#60a5fa', desc: 'High-performance Python API framework used in CloudVault and HealthGuard AI.' },
+      { name: 'REST APIs', cat: 'Backend', abbr: 'AP', color: '#c4b5fd', desc: 'Structured resource-oriented APIs connecting web, mobile, and ML services.' },
+
+      // Cloud & Infra
+      { name: 'AWS', cat: 'Cloud & Infra', abbr: 'AW', color: '#c0506b', desc: 'Cloud infrastructure spanning compute, storage, CDN delivery, and access control.' },
+      { name: 'Google Cloud Platform', cat: 'Cloud & Infra', abbr: 'GC', color: '#60a5fa', desc: 'Cloud services and scalable hosting ecosystem exploration.' },
+      { name: 'EC2', cat: 'Cloud & Infra', abbr: 'EC', color: '#c0506b', desc: 'Elastic virtual server provisioning, security groups, and production backend hosting.' },
+      { name: 'S3', cat: 'Cloud & Infra', abbr: 'S3', color: '#c0506b', desc: 'Object storage with bucket policies, versioning, static hosting, and pre-signed uploads.' },
+      { name: 'CloudFront', cat: 'Cloud & Infra', abbr: 'CF', color: '#8b5cf6', desc: 'Global CDN caching and low-latency content delivery for frontend applications.' },
+      { name: 'IAM', cat: 'Cloud & Infra', abbr: 'IM', color: '#c0506b', desc: 'Fine-grained cloud security via users, roles, least-privilege policies, and MFA.' },
+      { name: 'Docker', cat: 'Cloud & Infra', abbr: 'Dk', color: '#60a5fa', desc: 'Containerized application packaging for consistent, reproducible deployments.' },
+      { name: 'Nginx', cat: 'Cloud & Infra', abbr: 'Nx', color: '#8b5cf6', desc: 'Reverse proxy, routing, and production web serving on Linux instances.' },
+      { name: 'PM2', cat: 'Cloud & Infra', abbr: 'PM', color: '#c4b5fd', desc: 'Process manager keeping Node.js applications resilient in production.' },
+      { name: 'Linux', cat: 'Cloud & Infra', abbr: 'Lx', color: '#e2e8f0', desc: 'Server administration, shell workflows, permissions, and deployment troubleshooting.' },
+
+      // Databases
+      { name: 'MongoDB', cat: 'Databases', abbr: 'Mg', color: '#8b5cf6', desc: 'Document database used in three-tier cloud applications and AI search workflows.' },
+      { name: 'PostgreSQL', cat: 'Databases', abbr: 'PG', color: '#60a5fa', desc: 'Reliable relational database powering CloudVault and HealthGuard AI.' },
+      { name: 'SQLite', cat: 'Databases', abbr: 'SL', color: '#c4b5fd', desc: 'Embedded relational database for lightweight local prototypes and utilities.' },
+      { name: 'Firestore', cat: 'Databases', abbr: 'FS', color: '#c0506b', desc: 'Real-time NoSQL cloud database for rapid prototyping and synced apps.' },
+
+      // AI/ML
+      { name: 'Scikit-learn', cat: 'AI/ML', abbr: 'SK', color: '#60a5fa', desc: 'Classical ML toolkit powering Random Forest prediction and patient risk scoring.' },
+      { name: 'Prompt Engineering', cat: 'AI/ML', abbr: 'PE', color: '#c0506b', desc: 'Designing structured prompts and workflows for reliable AI-assisted features.' },
+      { name: 'Streamlit', cat: 'AI/ML', abbr: 'St', color: '#c0506b', desc: 'Rapid interactive web apps for showcasing machine learning models and insights.' },
+
+      // Mobile
+      { name: 'Flutter', cat: 'Mobile', abbr: 'Ft', color: '#60a5fa', desc: 'Cross-platform mobile UI toolkit for responsive Android and iOS experiences.' },
+      { name: 'Dart', cat: 'Mobile', abbr: 'Dt', color: '#60a5fa', desc: 'Strongly typed language powering clean, reactive Flutter mobile applications.' },
+
+      // Tools
+      { name: 'Git', cat: 'Tools', abbr: 'Gt', color: '#c0506b', desc: 'Distributed version control for collaborative branching and history management.' },
+      { name: 'GitHub', cat: 'Tools', abbr: 'GH', color: '#e2e8f0', desc: 'Source hosting, code reviews, open-source showcasing, and project workflows.' },
+      { name: 'GitHub Actions', cat: 'Tools', abbr: 'GA', color: '#8b5cf6', desc: 'Automated CI/CD pipelines for building, testing, and deploying cloud apps.' },
+      { name: 'Vercel', cat: 'Tools', abbr: 'Vc', color: '#e2e8f0', desc: 'Modern frontend deployment platform with preview builds and fast global delivery.' },
+      { name: 'Render', cat: 'Tools', abbr: 'Rn', color: '#c4b5fd', desc: 'Straightforward cloud hosting for backend web services and APIs.' },
+      { name: 'Canva', cat: 'Tools', abbr: 'Cv', color: '#60a5fa', desc: 'Visual communication, presentation decks, and hackathon pitch assets.' },
+    ];
+
+    const TECH_CATEGORIES = ['All', 'Programming', 'Frontend', 'Backend', 'Cloud & Infra', 'Databases', 'AI/ML', 'Mobile', 'Tools'];
+
+    const PRIMARY_PROJECTS = [
+      {
+        id: 'cloud-tier-enterprise',
+        title: 'Cloud Tier Enterprise',
+        subtitle: 'Three-Tier Cloud Application',
+        tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'AWS EC2', 'S3', 'CloudFront', 'GitHub Actions'],
+        description: 'Implemented a three-tier application with JWT authentication and role-based access control, frontend hosting, backend deployment, and automated CI/CD.',
+        gradient: 'from-burgundy/65 via-oxblood/70 to-indigoDeep/85',
+        svg: `<svg viewBox="0 0 400 210" class="w-full h-full"><g stroke="#c4b5fd" stroke-opacity="0.28" stroke-width="1.4" fill="none"><rect x="44" y="72" width="84" height="66" rx="12"/><rect x="158" y="54" width="84" height="102" rx="12" stroke="#c0506b" stroke-opacity="0.6"/><rect x="272" y="72" width="84" height="66" rx="12" stroke="#60a5fa" stroke-opacity="0.5"/><line x1="128" y1="105" x2="158" y2="105"/><line x1="242" y1="105" x2="272" y2="105"/></g><circle cx="86" cy="105" r="8" fill="#60a5fa" fill-opacity="0.6"/><circle cx="200" cy="105" r="11" fill="#c0506b" fill-opacity="0.65"/><circle cx="314" cy="105" r="8" fill="#8b5cf6" fill-opacity="0.7"/></svg>`
+      },
+      {
+        id: 'cloudvault',
+        title: 'CloudVault',
+        subtitle: 'Cloud File Storage Platform',
+        tech: ['React', 'FastAPI', 'PostgreSQL', 'AWS S3', 'OAuth 2.0'],
+        description: 'Built a secure cloud file-storage platform with folders, search, sharing, access controls, pre-signed uploads, and file versioning.',
+        gradient: 'from-indigoDeep/85 via-navy/85 to-burgundy/55',
+        svg: `<svg viewBox="0 0 400 210" class="w-full h-full"><path d="M126 126a30 30 0 012-59 44 44 0 0184-10 34 34 0 0156 26 24 24 0 01-6 43H126z" fill="#1A1A2E" fill-opacity="0.75" stroke="#c4b5fd" stroke-opacity="0.55" stroke-width="1.6"/><rect x="176" y="102" width="48" height="36" rx="8" fill="#5A1E2B" fill-opacity="0.7" stroke="#c0506b"/><path d="M188 102v-10a12 12 0 0124 0v10" fill="none" stroke="#c4b5fd" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'ueri',
+        title: 'UERI',
+        subtitle: 'Universal Emergency Response Infrastructure',
+        tech: ['Alert Platform', 'GPS Location Engine'],
+        description: 'Designed an emergency alert platform to broadcast critical notifications to nearby communities, supported by a standalone GPS location engine.',
+        gradient: 'from-oxblood/85 via-burgundy/60 to-navy/85',
+        svg: `<svg viewBox="0 0 400 210" class="w-full h-full"><circle cx="200" cy="105" r="76" fill="none" stroke="#c4b5fd" stroke-opacity="0.2" stroke-dasharray="4 6"/><circle cx="200" cy="105" r="50" fill="none" stroke="#c0506b" stroke-opacity="0.45"/><circle cx="200" cy="105" r="24" fill="none" stroke="#8b5cf6" stroke-opacity="0.7"/><circle cx="200" cy="105" r="6" fill="#c0506b"/><line x1="200" y1="105" x2="258" y2="62" stroke="#c4b5fd" stroke-opacity="0.55"/><circle cx="258" cy="62" r="4" fill="#c4b5fd"/></svg>`
+      },
+      {
+        id: 'healthguard-ai',
+        title: 'HealthGuard AI',
+        subtitle: 'Remote Patient Monitoring',
+        tech: ['FastAPI', 'React', 'PostgreSQL', 'Scikit-learn', 'Docker'],
+        description: 'Developed patient-monitoring APIs, vital tracking, and an ML-based risk service, with containerized application components.',
+        gradient: 'from-navy/85 via-indigoDeep/80 to-burgundy/45',
+        svg: `<svg viewBox="0 0 400 210" class="w-full h-full"><path d="M24 112h82l20-38 22 76 26-90 22 70 18-18h54l16-18 16 18h76" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="174" cy="60" r="4.5" fill="#c0506b"/></svg>`
+      },
+      {
+        id: 'edupredict-ai',
+        title: 'EduPredict AI',
+        subtitle: 'Student Performance Prediction',
+        tech: ['Python', 'Flask', 'React', 'Random Forest'],
+        description: 'Built a student performance prediction application using academic indicators, with a Flask backend and React frontend. Publicly deployed.',
+        gradient: 'from-indigoDeep/85 via-navy/80 to-oxblood/65',
+        svg: `<svg viewBox="0 0 400 210" class="w-full h-full"><rect x="86" y="128" width="28" height="44" rx="6" fill="#1A1A2E" stroke="#8b5cf6" stroke-opacity="0.5"/><rect x="136" y="104" width="28" height="68" rx="6" fill="#1A1A2E" stroke="#8b5cf6" stroke-opacity="0.65"/><rect x="186" y="82" width="28" height="90" rx="6" fill="#5A1E2B" fill-opacity="0.6" stroke="#c0506b"/><rect x="236" y="60" width="28" height="112" rx="6" fill="#5A1E2B" fill-opacity="0.8" stroke="#c4b5fd"/><rect x="286" y="42" width="28" height="130" rx="6" fill="#60a5fa" fill-opacity="0.3" stroke="#60a5fa"/><path d="M100 116l50-22 50-22 50-20 50-18" fill="none" stroke="#c4b5fd" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'ai-interview-simulator',
+        title: 'AI Interview Simulator',
+        subtitle: 'Interactive Mock Interview',
+        tech: ['JavaScript', 'AI-assisted interview workflow'],
+        description: 'Developed an AI-assisted mock interview experience with interactive question flows and response feedback.',
+        gradient: 'from-burgundy/55 via-indigoDeep/80 to-navy/85',
+        svg: `<svg viewBox="0 0 400 210" class="w-full h-full"><rect x="66" y="54" width="150" height="46" rx="14" fill="#1A1A2E" stroke="#8b5cf6" stroke-opacity="0.6"/><rect x="184" y="114" width="150" height="46" rx="14" fill="#5A1E2B" fill-opacity="0.65" stroke="#c0506b"/><line x1="88" y1="77" x2="178" y2="77" stroke="#c4b5fd" stroke-opacity="0.55" stroke-width="2"/><line x1="206" y1="137" x2="296" y2="137" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/></svg>`
+      },
+    ];
+
+    const ADDITIONAL_PROJECTS = [
+      { title: 'URL Guard', tag: 'Security Tool' },
+      { title: 'Eco Byte', tag: 'Sustainability' },
+      { title: 'Advanced AI Scientific Calculator', tag: 'AI Utility' },
+      { title: 'Retail Sales Dashboard', tag: 'Analytics' },
+    ];
+
+    // -------------------- TOAST --------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    // -------------------- TYPEWRITER ROLE CYCLE --------------------
+    function initTypewriter() {
+      const el = document.getElementById('typewriter-role');
+      const roles = ['AI/ML Engineer', 'Full-Stack Developer', 'Cloud Computing Enthusiast', 'Freelancer'];
+      let roleIdx = 0;
+      let charIdx = roles[0].length;
+      let deleting = true;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const tick = () => {
+        const current = roles[roleIdx];
+        let delay = deleting ? 60 : 88;
+        if (!deleting) {
+          charIdx++;
+          el.textContent = current.slice(0, charIdx);
+          if (charIdx === current.length) {
+            deleting = true;
+            delay = 1400;
+          }
+        } else {
+          charIdx--;
+          el.textContent = current.slice(0, charIdx);
+          if (charIdx === 0) {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            delay = 280;
+          }
+        }
+        setTimeout(tick, delay);
+      };
+      setTimeout(tick, 1400);
+    }
+
+    // -------------------- BACKGROUND 3D GALAXY (THREE.JS) --------------------
+    function initBackgroundGalaxy() {
+      const canvas = document.getElementById('galaxy-bg');
+      if (!window.THREE) {
+        document.body.classList.add('webgl-fallback');
+        return;
+      }
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+      } catch (e) {
+        document.body.classList.add('webgl-fallback');
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 2.8, 8.6);
+
+      // Soft radial sprite texture
+      const makeSprite = () => {
+        const c = document.createElement('canvas');
+        c.width = 64; c.height = 64;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.28, 'rgba(196,181,253,0.7)');
+        g.addColorStop(0.65, 'rgba(90,30,43,0.18)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 64, 64);
+        return new THREE.CanvasTexture(c);
+      };
+      const starTex = makeSprite();
+
+      const galaxyGroup = new THREE.Group();
+      scene.add(galaxyGroup);
+
+      const isMobile = window.innerWidth < 768;
+      const count = isMobile ? 2800 : 5600;
+      const pos = new Float32Array(count * 3);
+      const homePos = new Float32Array(count * 3);
+      const col = new Float32Array(count * 3);
+
+      const cCore = new THREE.Color('#c0506b');
+      const cBurgundy = new THREE.Color('#5A1E2B');
+      const cViolet = new THREE.Color('#8b5cf6');
+      const cBlue = new THREE.Color('#60a5fa');
+      const cSilver = new THREE.Color('#e2e8f0');
+
+      for (let i = 0; i < count; i++) {
+        const i3 = i * 3;
+        const r = Math.pow(Math.random(), 1.35) * 10;
+        const spin = r * 1.15;
+        const branch = ((i % 4) / 4) * Math.PI * 2;
+        const spread = 0.45 * (0.4 + r * 0.24);
+        const px = Math.cos(branch + spin) * r + (Math.random() - 0.5) * spread;
+        const py = (Math.random() - 0.5) * (0.6 + r * 0.08);
+        const pz = Math.sin(branch + spin) * r + (Math.random() - 0.5) * spread;
+        pos[i3] = px; pos[i3 + 1] = py; pos[i3 + 2] = pz;
+        homePos[i3] = px; homePos[i3 + 1] = py; homePos[i3 + 2] = pz;
+
+        const t = r / 10;
+        const mixed = t < 0.25 ? cCore.clone().lerp(cSilver, t * 2) : (i % 3 === 0 ? cBurgundy : i % 3 === 1 ? cViolet : cBlue).clone().lerp(cSilver, 0.25);
+        col[i3] = mixed.r; col[i3 + 1] = mixed.g; col[i3 + 2] = mixed.b;
+      }
+
+      const galGeo = new THREE.BufferGeometry();
+      const posAttr = new THREE.BufferAttribute(pos, 3);
+      galGeo.setAttribute('position', posAttr);
+      galGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const galMat = new THREE.PointsMaterial({
+        size: isMobile ? 0.09 : 0.072,
+        map: starTex,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.86,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      galaxyGroup.add(new THREE.Points(galGeo, galMat));
+
+      // Subtle nebula cloud layer
+      const nebCount = isMobile ? 90 : 190;
+      const nPos = new Float32Array(nebCount * 3);
+      const nCol = new Float32Array(nebCount * 3);
+      for (let i = 0; i < nebCount; i++) {
+        const i3 = i * 3;
+        const r = Math.random() * 8.5;
+        const a = Math.random() * Math.PI * 2;
+        nPos[i3] = Math.cos(a) * r;
+        nPos[i3 + 1] = (Math.random() - 0.5) * 1.2;
+        nPos[i3 + 2] = Math.sin(a) * r;
+        const c = i % 2 === 0 ? cBurgundy : cViolet;
+        nCol[i3] = c.r; nCol[i3 + 1] = c.g; nCol[i3 + 2] = c.b;
+      }
+      const nebGeo = new THREE.BufferGeometry();
+      nebGeo.setAttribute('position', new THREE.BufferAttribute(nPos, 3));
+      nebGeo.setAttribute('color', new THREE.BufferAttribute(nCol, 3));
+      const nebMat = new THREE.PointsMaterial({
+        size: 1.65, map: starTex, vertexColors: true, transparent: true, opacity: 0.13, depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      const nebPoints = new THREE.Points(nebGeo, nebMat);
+      galaxyGroup.add(nebPoints);
+
+      // Subtle floating background atom-like mini-ring structures
+      const miniAtoms = [];
+      const atomSpecs = [
+        { x: -6.2, y: 1.4, z: -3.2, s: 0.65, color: 0x8b5cf6 },
+        { x: 6.4, y: -1.1, z: -4.0, s: 0.55, color: 0xc0506b },
+        { x: -4.5, y: -2.2, z: -1.8, s: 0.42, color: 0x60a5fa },
+      ];
+      atomSpecs.forEach((spec, idx) => {
+        const g = new THREE.Group();
+        const rA = new THREE.Mesh(
+          new THREE.TorusGeometry(spec.s, 0.012, 8, 48),
+          new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.28 })
+        );
+        const rB = new THREE.Mesh(
+          new THREE.TorusGeometry(spec.s * 0.72, 0.01, 8, 48),
+          new THREE.MeshBasicMaterial({ color: 0xc4b5fd, transparent: true, opacity: 0.2 })
+        );
+        rB.rotation.set(Math.PI / 2.2, 0.4, 0);
+        const core = new THREE.Mesh(
+          new THREE.SphereGeometry(spec.s * 0.09, 10, 10),
+          new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.55 })
+        );
+        g.add(rA, rB, core);
+        g.position.set(spec.x, spec.y, spec.z);
+        scene.add(g);
+        miniAtoms.push({ group: g, baseX: spec.x, baseY: spec.y, baseZ: spec.z, speed: 0.35 + idx * 0.12 });
+      });
+
+      galaxyGroup.rotation.x = 0.24;
+      galaxyGroup.rotation.z = -0.12;
+
+      let mx = 0, my = 0, cx = 0, cy = 0, scrollPct = 0, pointerActive = false;
+      const onPointerMove = (clientX, clientY) => {
+        mx = (clientX / window.innerWidth) * 2 - 1;
+        my = -(clientY / window.innerHeight) * 2 + 1;
+        pointerActive = true;
+      };
+      window.addEventListener('pointermove', (e) => onPointerMove(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('pointerleave', () => { pointerActive = false; });
+      window.addEventListener('scroll', () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollPct = window.scrollY / max;
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const clock = new THREE.Clock();
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const invMat = new THREE.Matrix4();
+      const cursorWorld = new THREE.Vector3();
+      let rafId = null;
+
+      function animate() {
+        rafId = requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        cx += (mx - cx) * 0.045;
+        cy += (my - cy) * 0.045;
+
+        if (!reduced) {
+          galaxyGroup.rotation.y = t * 0.036 + scrollPct * 0.65;
+          nebPoints.rotation.y = -t * 0.015;
+          nebPoints.position.x = cx * 0.45;
+          nebPoints.position.y = cy * 0.28;
+        }
+
+        camera.position.x = cx * 0.9;
+        camera.position.y = 2.8 + cy * 0.55 - scrollPct * 1.4;
+        camera.position.z = 8.6 - scrollPct * 1.8;
+        camera.lookAt(0, -scrollPct * 0.35, 0);
+
+        // Cursor-reactive particle deflection with smooth spring-back
+        if (!reduced) {
+          cursorWorld.set(cx * 6.5, cy * 3.8, 0);
+          galaxyGroup.updateMatrixWorld();
+          invMat.copy(galaxyGroup.matrixWorld).invert();
+          cursorWorld.applyMatrix4(invMat);
+
+          const repelR2 = 5.2;
+          for (let i = 0; i < count; i++) {
+            const i3 = i * 3;
+            const hx = homePos[i3];
+            const hy = homePos[i3 + 1];
+            const hz = homePos[i3 + 2];
+            let tx = hx, ty = hy, tz = hz;
+
+            if (pointerActive) {
+              const dx = hx - cursorWorld.x;
+              const dy = hy - cursorWorld.y;
+              const dz = hz - cursorWorld.z;
+              const d2 = dx * dx + dy * dy + dz * dz;
+              if (d2 < repelR2 && d2 > 0.001) {
+                const force = (1 - d2 / repelR2) * 0.85;
+                const invD = force / Math.sqrt(d2);
+                tx = hx + dx * invD;
+                ty = hy + dy * invD * 0.7;
+                tz = hz + dz * invD;
+              }
+            }
+            pos[i3] += (tx - pos[i3]) * 0.06;
+            pos[i3 + 1] += (ty - pos[i3 + 1]) * 0.06;
+            pos[i3 + 2] += (tz - pos[i3 + 2]) * 0.06;
+          }
+          posAttr.needsUpdate = true;
+
+          // React background floating atom-like structures to cursor
+          miniAtoms.forEach((a, i) => {
+            a.group.rotation.y = t * a.speed + cx * 0.7;
+            a.group.rotation.x = t * a.speed * 0.65 - cy * 0.55;
+            a.group.position.x = a.baseX + cx * (0.55 + i * 0.12);
+            a.group.position.y = a.baseY + cy * (0.4 + i * 0.08) + Math.sin(t * 0.7 + i) * 0.22;
+          });
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('beforeunload', () => {
+        cancelAnimationFrame(rafId);
+        galGeo.dispose(); galMat.dispose(); nebGeo.dispose(); nebMat.dispose(); starTex.dispose(); renderer.dispose();
+      });
+    }
+
+    // -------------------- HERO 3D CELESTIAL ASTROLABE (INTERACTIVE DRAG + INERTIA) --------------------
+    function initHeroAstrolabe() {
+      const stage = document.getElementById('hero-3d-stage');
+      const canvas = document.getElementById('hero-astrolabe-canvas');
+      if (!window.THREE || !canvas) return;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      } catch (e) {
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
+      camera.position.set(0, 0, 7.2);
+
+      const resize = () => {
+        const w = stage.clientWidth || 380;
+        const h = stage.clientHeight || 380;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      resize();
+
+      // Lighting: subtle burgundy, violet, and cool blue rim lights
+      scene.add(new THREE.AmbientLight(0x1a1a2e, 1.4));
+      const keyLight = new THREE.PointLight(0xc0506b, 3.4, 20);
+      keyLight.position.set(4, 3, 5);
+      scene.add(keyLight);
+
+      const rimViolet = new THREE.PointLight(0x8b5cf6, 3.0, 20);
+      rimViolet.position.set(-4, -2, 4);
+      scene.add(rimViolet);
+
+      const rimBlue = new THREE.PointLight(0x60a5fa, 1.9, 18);
+      rimBlue.position.set(0, 4, -4);
+      scene.add(rimBlue);
+
+      const astrolabe = new THREE.Group();
+      scene.add(astrolabe);
+
+      // Faceted dark crystalline icosahedron core
+      const coreGeo = new THREE.IcosahedronGeometry(1.18, 0);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x1a1a2e,
+        metalness: 0.85,
+        roughness: 0.22,
+        emissive: 0x2b1b1e,
+        emissiveIntensity: 0.8,
+        flatShading: true,
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      astrolabe.add(coreMesh);
+
+      // Wireframe cage over core
+      const wireGeo = new THREE.IcosahedronGeometry(1.34, 1);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0xc4b5fd,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.24,
+      });
+      const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+      astrolabe.add(wireMesh);
+
+      // Counter-rotating multi-ring astrolabe
+      const ring1Mat = new THREE.MeshStandardMaterial({ color: 0xc4b5fd, metalness: 0.8, roughness: 0.2, emissive: 0x5a1e2b, emissiveIntensity: 0.55 });
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.022, 16, 120), ring1Mat);
+      ring1.rotation.set(1.15, 0.3, 0);
+      astrolabe.add(ring1);
+
+      const ring2Mat = new THREE.MeshStandardMaterial({ color: 0x60a5fa, metalness: 0.8, roughness: 0.25, emissive: 0x8b5cf6, emissiveIntensity: 0.45 });
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.018, 16, 120), ring2Mat);
+      ring2.rotation.set(0.55, 1.0, 0.2);
+      astrolabe.add(ring2);
+
+      const ring3Mat = new THREE.MeshBasicMaterial({ color: 0xc0506b, transparent: true, opacity: 0.58 });
+      const ring3 = new THREE.Mesh(new THREE.TorusGeometry(2.72, 0.012, 12, 120), ring3Mat);
+      ring3.rotation.set(-0.7, 0.4, 0.6);
+      astrolabe.add(ring3);
+
+      // Orbiting energy filament nodes
+      const nodeGeo = new THREE.SphereGeometry(0.068, 16, 16);
+      const node1 = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: 0xc0506b }));
+      node1.position.set(2.0, 0, 0);
+      ring1.add(node1);
+
+      const node2 = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: 0x60a5fa }));
+      node2.position.set(-2.38, 0, 0);
+      ring2.add(node2);
+
+      // Interactive Drag + Rotational Inertia State
+      let isDragging = false;
+      let lastX = 0, lastY = 0;
+      let dragDist = 0;
+      let velX = 0, velY = 0;
+      let energyPulse = 0;
+      const SENSITIVITY = 0.015;
+      const DAMPING = 0.958;
+
+      const onPointerDown = (e) => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        dragDist = 0;
+        stage.classList.add('is-grabbing');
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      };
+
+      const onPointerMove = (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        dragDist += Math.hypot(dx, dy);
+
+        velY = dx * SENSITIVITY;
+        velX = dy * SENSITIVITY;
+        astrolabe.rotation.y += velY;
+        astrolabe.rotation.x += velX;
+      };
+
+      const onPointerUp = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        stage.classList.remove('is-grabbing');
+        try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        // Crisp click/tap impulse burst
+        if (dragDist < 6) {
+          velY += 0.35;
+          velX += 0.14;
+          energyPulse = 1.0;
+        }
+      };
+
+      stage.addEventListener('pointerdown', onPointerDown);
+      stage.addEventListener('pointermove', onPointerMove);
+      stage.addEventListener('pointerup', onPointerUp);
+      stage.addEventListener('pointercancel', onPointerUp);
+      window.addEventListener('resize', resize);
+
+      const clock = new THREE.Clock();
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let rafId = null;
+
+      function animate() {
+        rafId = requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        if (!isDragging) {
+          astrolabe.rotation.y += velY;
+          astrolabe.rotation.x += velX;
+          velY *= DAMPING;
+          velX *= DAMPING;
+
+          // Blend back into gentle idle rotation once momentum settles
+          if (!reduced && Math.abs(velY) < 0.002 && Math.abs(velX) < 0.002) {
+            astrolabe.rotation.y += 0.0032;
+          }
+        }
+
+        if (energyPulse > 0.01) {
+          energyPulse *= 0.92;
+          ring1Mat.emissiveIntensity = 0.55 + energyPulse * 1.4;
+          ring2Mat.emissiveIntensity = 0.45 + energyPulse * 1.3;
+          ring3Mat.opacity = Math.min(1, 0.58 + energyPulse * 0.42);
+          const s = 1 + energyPulse * 0.05;
+          astrolabe.scale.set(s, s, s);
+        } else {
+          astrolabe.scale.set(1, 1, 1);
+        }
+
+        if (!reduced) {
+          coreMesh.rotation.y = t * 0.28;
+          coreMesh.rotation.x = t * 0.14;
+          wireMesh.rotation.y = -t * 0.18;
+          ring1.rotation.z = t * 0.34;
+          ring2.rotation.z = -t * 0.26;
+          ring3.rotation.x = -0.7 + Math.sin(t * 0.35) * 0.2;
+          ring3.rotation.z = t * 0.18;
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('beforeunload', () => {
+        cancelAnimationFrame(rafId);
+        coreGeo.dispose(); coreMat.dispose(); wireGeo.dispose(); wireMat.dispose(); renderer.dispose();
+      });
+    }
+
+    // -------------------- 3D TECHNOLOGY CONSTELLATION --------------------
+    function initTechConstellation() {
+      const filtersEl = document.getElementById('tech-filters');
+      const stageEl = document.getElementById('constellation-stage');
+      const nodesContainer = document.getElementById('constellation-nodes');
+      const linesCanvas = document.getElementById('constellation-lines');
+      const ctx = linesCanvas.getContext('2d');
+      const tooltip = document.getElementById('tech-tooltip');
+      const ttName = document.getElementById('tech-tooltip-name');
+      const ttCat = document.getElementById('tech-tooltip-cat');
+      const chipView = document.getElementById('tech-chip-view');
+      const toggleBtn = document.getElementById('toggle-constellation-view');
+
+      let activeCategory = 'All';
+      let selectedTech = TECH_STACK[0];
+      let mouseX = 0, mouseY = 0; // normalized -1..1 relative to stage
+      let stageActive = false;
+
+      function updateDetailCard(tech) {
+        selectedTech = tech;
+        document.getElementById('tech-detail-icon').textContent = tech.abbr;
+        document.getElementById('tech-detail-icon').style.borderColor = tech.color;
+        document.getElementById('tech-detail-name').textContent = tech.name;
+        document.getElementById('tech-detail-cat').textContent = tech.cat;
+        document.getElementById('tech-detail-desc').textContent = tech.desc;
+        nodes.forEach(n => n.el.classList.toggle('selected', n.tech.name === tech.name));
+      }
+
+      function renderFilters() {
+        filtersEl.innerHTML = TECH_CATEGORIES.map(cat => `
+          <button type="button" data-cat="${cat}" class="px-3.5 py-1.5 rounded-full text-xs font-mono transition-all ${activeCategory === cat ? 'bg-gradient-to-r from-burgundy to-indigoDeep text-white border border-roseGlow/50' : 'glass-panel text-silver/75 hover:text-white'}">
+            ${cat}
+          </button>
+        `).join('');
+        filtersEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            renderFilters();
+            renderChipView();
+          });
+        });
+      }
+
+      function renderChipView() {
+        const list = activeCategory === 'All' ? TECH_STACK : TECH_STACK.filter(t => t.cat === activeCategory);
+        chipView.innerHTML = list.map(t => `
+          <button type="button" data-tech="${t.name}" class="glass-panel rounded-xl px-3 py-2.5 flex items-center gap-2 text-left hover:border-lavender/45 transition-colors">
+            <span class="w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-mono font-bold bg-void/70 border border-white/15 shrink-0" style="color:${t.color}">${t.abbr}</span>
+            <span class="text-xs font-mono text-white truncate">${t.name}</span>
+          </button>
+        `).join('');
+        chipView.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            const tech = TECH_STACK.find(t => t.name === b.dataset.tech);
+            if (tech) updateDetailCard(tech);
+          });
+        });
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isChipVisible = !chipView.classList.contains('hidden');
+        chipView.classList.toggle('hidden', isChipVisible);
+        stageEl.classList.toggle('hidden', !isChipVisible);
+        toggleBtn.textContent = isChipVisible ? 'Switch to Chip View' : 'Switch to 3D View';
+      });
+
+      // Distribute nodes on a multi-layer Fibonacci sphere
+      const nodes = TECH_STACK.map((tech, idx) => {
+        const n = TECH_STACK.length;
+        const phi = Math.acos(1 - (2 * (idx + 0.5)) / n);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * idx;
+        const radius = 0.72 + (idx % 3) * 0.14;
+
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'tech-node';
+        el.setAttribute('aria-label', `${tech.name} (${tech.cat})`);
+        el.innerHTML = `
+          <span class="tech-node-badge">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold bg-void/80 border border-white/15" style="color:${tech.color}">${tech.abbr}</span>
+            <span>${tech.name}</span>
+          </span>
+        `;
+
+        el.addEventListener('mouseenter', () => {
+          ttName.textContent = tech.name;
+          ttCat.textContent = tech.cat;
+          tooltip.classList.remove('hidden');
+        });
+        el.addEventListener('mousemove', (e) => {
+          tooltip.style.left = (e.clientX + 14) + 'px';
+          tooltip.style.top = (e.clientY - 26) + 'px';
+        });
+        el.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+        el.addEventListener('click', () => updateDetailCard(tech));
+
+        nodesContainer.appendChild(el);
+        return {
+          tech,
+          el,
+          bx: Math.sin(phi) * Math.cos(theta) * radius,
+          by: Math.cos(phi) * radius * 0.72,
+          bz: Math.sin(phi) * Math.sin(theta) * radius,
+          px: 0, py: 0, pz: 0, scale: 1, visible: true
+        };
+      });
+
+      stageEl.addEventListener('mouseenter', () => stageActive = true);
+      stageEl.addEventListener('mouseleave', () => { stageActive = false; mouseX = 0; mouseY = 0; });
+      stageEl.addEventListener('mousemove', (e) => {
+        const rect = stageEl.getBoundingClientRect();
+        mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouseY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      });
+
+      let angleY = 0, angleX = 0.12;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animateConstellation() {
+        const w = stageEl.clientWidth || 800;
+        const h = stageEl.clientHeight || 500;
+        if (linesCanvas.width !== w || linesCanvas.height !== h) {
+          linesCanvas.width = w;
+          linesCanvas.height = h;
+        }
+        ctx.clearRect(0, 0, w, h);
+
+        if (!reduced) angleY += stageActive ? 0.0012 : 0.0022;
+        const rotY = angleY + mouseX * 0.38;
+        const rotX = angleX + mouseY * 0.22;
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+        const rx = w * 0.42;
+        const ry = h * 0.40;
+        const fov = 2.6;
+
+        nodes.forEach(n => {
+          // Y rotation
+          const x1 = n.bx * cosY - n.bz * sinY;
+          const z1 = n.bx * sinY + n.bz * cosY;
+          // X rotation
+          const y2 = n.by * cosX - z1 * sinX;
+          const z2 = n.by * sinX + z1 * cosX;
+
+          const persp = fov / (fov + z2 + 0.9);
+          n.px = w * 0.5 + x1 * rx * persp;
+          n.py = h * 0.5 + y2 * ry * persp;
+          n.pz = z2;
+          n.scale = 0.72 + persp * 0.45;
+
+          const match = activeCategory === 'All' || n.tech.cat === activeCategory;
+          const depthAlpha = Math.max(0.28, Math.min(1, persp * 1.15));
+          n.visible = match;
+          n.el.style.transform = `translate(${n.px}px, ${n.py}px) translate(-50%, -50%) scale(${n.scale.toFixed(3)})`;
+          n.el.style.opacity = match ? depthAlpha.toFixed(2) : '0.12';
+          n.el.style.zIndex = Math.round((persp * 100));
+          n.el.classList.toggle('dimmed', !match);
+        });
+
+        // Faint constellation connector lines between nearby nodes in the same category
+        ctx.lineWidth = 1;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (!a.visible) continue;
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            if (!b.visible || a.tech.cat !== b.tech.cat) continue;
+            const dx = a.px - b.px;
+            const dy = a.py - b.py;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 165) {
+              const alpha = (1 - dist / 165) * 0.24;
+              ctx.strokeStyle = `rgba(196, 181, 253, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.px, a.py);
+              ctx.lineTo(b.px, b.py);
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animateConstellation);
+      }
+
+      renderFilters();
+      renderChipView();
+      updateDetailCard(TECH_STACK[0]);
+      animateConstellation();
+    }
+
+    // -------------------- RENDER PROJECTS --------------------
+    function initProjects() {
+      const pGrid = document.getElementById('primary-projects-grid');
+      pGrid.innerHTML = PRIMARY_PROJECTS.map(p => `
+        <article class="reveal spotlight-card tilt-card glass-panel glass-hover rounded-[1.75rem] overflow-hidden flex flex-col cursor-pointer group" data-id="${p.id}">
+          <div class="h-44 bg-gradient-to-br ${p.gradient} border-b border-white/10 p-4 flex items-center justify-center overflow-hidden">
+            <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">${p.svg}</div>
+          </div>
+          <div class="p-6 flex flex-col flex-1 relative z-10">
+            <p class="font-mono text-[10px] tracking-[0.2em] text-lavender uppercase mb-1.5">${p.subtitle}</p>
+            <h3 class="font-display font-bold text-2xl text-white mb-2.5 group-hover:text-roseGlow transition-colors">${p.title}</h3>
+            <p class="text-sm text-silver/80 leading-relaxed mb-5 flex-1">${p.description}</p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${p.tech.map(t => `<span class="px-2.5 py-1 rounded-full text-[10px] font-mono bg-void/60 border border-white/10 text-silver/85">${t}</span>`).join('')}
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-silver/60 group-hover:text-white">
+              <span>Case Study</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const aGrid = document.getElementById('additional-projects-grid');
+      aGrid.innerHTML = ADDITIONAL_PROJECTS.map(a => `
+        <div class="glass-panel glass-hover rounded-2xl p-5 flex flex-col justify-between gap-2">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-lavender">${a.tag}</span>
+          <h4 class="font-display font-semibold text-base text-white">${a.title}</h4>
+        </div>
+      `).join('');
+
+      pGrid.querySelectorAll('article').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+        card.addEventListener('click', () => {
+          const p = PRIMARY_PROJECTS.find(x => x.id === card.dataset.id);
+          if (!p) return;
+          document.getElementById('project-modal-body').innerHTML = `
+            <div class="rounded-2xl overflow-hidden border border-white/10 h-48 mb-6 bg-gradient-to-br ${p.gradient} flex items-center justify-center p-4">${p.svg}</div>
+            <p class="font-mono text-xs tracking-[0.2em] text-lavender uppercase mb-1.5">${p.subtitle}</p>
+            <h3 class="font-display font-bold text-3xl text-white mb-4">${p.title}</h3>
+            <p class="text-sm sm:text-base text-silver/85 leading-relaxed mb-6">${p.description}</p>
+            <div class="flex flex-wrap gap-2">
+              ${p.tech.map(t => `<span class="px-3 py-1 rounded-full text-xs font-mono bg-void/65 border border-lavender/25 text-silver">${t}</span>`).join('')}
+            </div>
+          `;
+          const modal = document.getElementById('project-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+
+      const closeModal = () => {
+        const modal = document.getElementById('project-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+      document.getElementById('project-modal-close').addEventListener('click', closeModal);
+      document.getElementById('project-modal-backdrop').addEventListener('click', closeModal);
+    }
+
+    // -------------------- INTERACTIONS & UTILITIES --------------------
+    function initInteractions() {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      // Scroll Progress Bar
+      window.addEventListener('scroll', () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        document.getElementById('scroll-progress').style.width = ((window.scrollY / max) * 100) + '%';
+      }, { passive: true });
+
+      // Resume buttons
+      const handleResume = () => showToast('Place your PDF at public/resume.pdf — or reach out via blklogesh81@gmail.com');
+      document.getElementById('resume-btn-hero').addEventListener('click', handleResume);
+      document.getElementById('resume-btn-contact').addEventListener('click', handleResume);
+
+      // Copy Email button
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('blklogesh81@gmail.com').catch(() => {});
+        }
+        showToast('Copied blklogesh81@gmail.com');
+      });
+
+      // Configurable Internshala profile link
+      const internshalaLink = document.getElementById('internshala-profile-link');
+      if (internshalaLink) {
+        if (INTERNSHALA_PROFILE_URL && INTERNSHALA_PROFILE_URL.trim().length > 0) {
+          internshalaLink.href = INTERNSHALA_PROFILE_URL.trim();
+          internshalaLink.target = '_blank';
+          internshalaLink.rel = 'noopener noreferrer';
+        } else {
+          internshalaLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast('Configure INTERNSHALA_PROFILE_URL to activate this link');
+          });
+        }
+      }
+
+      // Functional Mailto Contact Form with validation
+      const contactForm = document.getElementById('contact-form');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const email = document.getElementById('c-email').value.trim();
+        const subject = document.getElementById('c-subject').value.trim();
+        const message = document.getElementById('c-message').value.trim();
+        const err = document.getElementById('c-error');
+
+        if (!name || !email || !subject || !message) {
+          err.textContent = 'Please complete all fields before sending.';
+          err.classList.remove('hidden');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          err.textContent = 'Please enter a valid email address.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        err.classList.add('hidden');
+        const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+        window.location.href = `mailto:blklogesh81@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast('Opening your email client to send message...');
+      });
+
+      // Mobile Navigation Drawer
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      const toggle = (open) => {
+        drawer.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', () => toggle(drawer.classList.contains('hidden')));
+      document.getElementById('mobile-backdrop').addEventListener('click', () => toggle(false));
+      document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => toggle(false)));
+
+      // Active Nav Pill
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const indicator = document.getElementById('nav-indicator');
+      const movePill = (link) => {
+        if (!link || !indicator) return;
+        const c = document.getElementById('nav-links').getBoundingClientRect();
+        const r = link.getBoundingClientRect();
+        if (r.width === 0) return;
+        indicator.style.width = r.width + 'px';
+        indicator.style.transform = `translateX(${r.left - c.left}px)`;
+        navLinks.forEach(l => {
+          l.classList.toggle('text-white', l === link);
+          l.classList.toggle('text-silver/70', l !== link);
+        });
+      };
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            const match = navLinks.find(l => l.getAttribute('href') === `#${en.target.id}`);
+            if (match) movePill(match);
+          }
+        });
+      }, { rootMargin: '-40% 0px -45% 0px' });
+      navLinks.forEach(l => {
+        const s = document.querySelector(l.getAttribute('href'));
+        if (s) obs.observe(s);
+      });
+      setTimeout(() => movePill(navLinks[0]), 150);
+
+      // Scroll reveal observer
+      const revObs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('visible');
+            revObs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+      // Custom Cursor & Magnetic Buttons (Desktop only)
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.body.classList.add('custom-cursor-on');
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', (e) => {
+          mx = e.clientX; my = e.clientY;
+          dot.style.opacity = '1'; ring.style.opacity = '1';
+          dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+        });
+        document.addEventListener('mouseover', (e) => {
+          if (e.target.closest('a, button, article, input, textarea')) ring.classList.add('active');
+        });
+        document.addEventListener('mouseout', (e) => {
+          if (e.target.closest('a, button, article, input, textarea')) ring.classList.remove('active');
+        });
+        const loopCursor = () => {
+          rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+          ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+          requestAnimationFrame(loopCursor);
+        };
+        loopCursor();
+
+        document.querySelectorAll('.magnetic').forEach(el => {
+          el.addEventListener('mousemove', (e) => {
+            const r = el.getBoundingClientRect();
+            el.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.2}px, ${(e.clientY - (r.top + r.height / 2)) * 0.2}px)`;
+          });
+          el.addEventListener('mouseleave', () => el.style.transform = '');
+        });
+
+        document.querySelectorAll('.tilt-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-3px)`;
+          });
+          card.addEventListener('mouseleave', () => card.style.transform = '');
+        });
+      }
+    }
+
+    // -------------------- INIT --------------------
+    window.addEventListener('load', () => {
+      initTypewriter();
+      initBackgroundGalaxy();
+      initHeroAstrolabe();
+      initTechConstellation();
+      initProjects();
+      initInteractions();
+    });
+  </script>
+</body>
+</html>
