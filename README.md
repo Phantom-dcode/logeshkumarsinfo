@@ -1,271 +1,258 @@
-🌌 Logesh Kumar — 3D Interactive Portfolio
+# 🌌 Logesh Kumar — 3D Interactive Portfolio
 
-<p align="center">   <img src="https://capsule-render.vercel.app/api?type=waving&color=0E1A2B&height=220&section=header&text=LOGESH%20KUMAR&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=AI%2FML%20Engineer%20%7C%20Full-Stack%20Developer%20%7C%20Freelancer&descAlignY=58&descSize=17" width="100%" /> </p>
-
-<p align="center">   <strong>An immersive digital universe where engineering meets creativity.</strong>   <br/>   A cinematic, interactive 3D portfolio showcasing my technical skills, creative abilities, achievements, and professional journey. </p>
-
-<p align="center">   <a href="https://github.com/Phantom-dcode">     <img src="https://img.shields.io/badge/GitHub-Phantom--dcode-181717?style=for-the-badge&logo=github" />   </a>   <a href="https://www.linkedin.com/in/logesh-kumar-7a2a2535b/">     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />   </a>   <a href="https://www.hackerrank.com/profile/blklogesh81">     <img src="https://img.shields.io/badge/HackerRank-Profile-2EC866?style=for-the-badge&logo=hackerrank&logoColor=white" />   </a> </p>
-
-✨ About the Project
-
-This is my personal 3D Interactive Portfolio, designed to go beyond traditional developer websites.
-
-The portfolio combines immersive 3D visuals, cinematic animations, interactive elements, and modern web design to create a unique digital experience.
-
-It represents my journey as an AI/ML enthusiast, full-stack developer, freelancer, and creative designer.
-
-The experience brings together technology, creativity, and storytelling through an interactive digital universe.
-
-🚀 Key Features
-
-Feature
-
-Description
-
-🌌 Cinematic Galaxy
-
-Immersive animated space environment
-
-⚛️ Interactive Quantum Object
-
-Click-and-drag 3D rotation with responsive motion
-
-🪐 Cursor-Reactive Background
-
-Interactive stars, particles, and atom-like elements
-
-💻 3D Technology Constellation
-
-Floating technology logos with interactive effects
-
-🎭 Animated Hero Section
-
-Dynamic introduction and animated professional roles
-
-👨‍💻 About Me
-
-Personal introduction and professional profile
-
-🧰 Skills Showcase
-
-Interactive presentation of technical skills
-
-🎨 Creative Design Showcase
-
-AI image generation, poster designing, and web designing
-
-🏆 Achievements
-
-International-level research paper selection and other achievements
-
-📜 Certifications
-
-Professional and technical certifications
-
-📱 Responsive Interface
-
-Adaptable desktop and mobile experience
-
-📞 Direct Contact
-
-Phone call, WhatsApp, email, and social links
-
-👨‍💻 About Me
-
-I'm a Computer Science and Engineering undergraduate specializing in Artificial Intelligence and Machine Learning at KPR Institute of Engineering and Technology.
-
-I enjoy combining software engineering, artificial intelligence, cloud computing, and creative design to transform ideas into meaningful digital experiences.
-
-My Professional Roles
-
-AI/ML Engineer
-
-Full-Stack Developer
-
-Cloud Computing Enthusiast
-
-Freelancer
-
-AI Creative Designer
-
-Prompt Engineer
-
-🧰 Technologies & Skills
-
-The portfolio presents my technical skills through an interactive technology constellation.
-
-Programming Languages
-
-<p>
-  <img src="https://skillicons.dev/icons?i=python,java,c,js,ts" />
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0E1A2B&height=220&section=header&text=LOGESH%20KUMAR&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=AI%2FML%20Engineer%20%7C%20Full-Stack%20Developer%20%7C%20Freelancer&descAlignY=58&descSize=17" width="100%" />
 </p>
 
-Frontend Development
-
-<p>
-  <img src="https://skillicons.dev/icons?i=react,nextjs,vite,html,css,tailwind" />
+<p align="center">
+  <strong>An immersive digital universe where engineering meets creativity.</strong>
+  <br/>
+  A cinematic, interactive 3D portfolio showcasing my development journey, AI-powered projects, cloud expertise, and creative work.
 </p>
 
-Backend Development
-
-<p>
-  <img src="https://skillicons.dev/icons?i=nodejs,express,flask,fastapi" />
+<p align="center">
+  <a href="https://logeshkumarsinfo.vercel.app">
+    <img src="https://img.shields.io/badge/🚀%20LIVE%20DEMO-Explore%20Portfolio-5A1E2B?style=for-the-badge&logo=vercel&logoColor=white" />
+  </a>
 </p>
 
-3D & Animation
-
-<p>
-  <img src="https://skillicons.dev/icons?i=threejs" />
+<p align="center">
+  <a href="https://github.com/Phantom-dcode">
+    <img src="https://img.shields.io/badge/GitHub-Phantom--dcode-181717?style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://www.linkedin.com/in/logesh-kumar-7a2a2535b/">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />
+  </a>
+  <a href="https://www.hackerrank.com/profile/blklogesh81">
+    <img src="https://img.shields.io/badge/HackerRank-Profile-2EC866?style=for-the-badge&logo=hackerrank&logoColor=white" />
+  </a>
 </p>
 
-Cloud & DevOps
+---
+
+## ✨ About the Project
+
+This portfolio is designed to go beyond traditional developer websites.
+
+It combines **3D visualization, interactive animations, AI-powered creativity, and modern web technologies** to create an immersive experience that represents who I am as a developer and creator.
+
+From building intelligent applications and cloud-based solutions to generating AI visuals, designing posters, and creating website concepts through prompt engineering, this portfolio showcases the different dimensions of my work.
+
+## 🚀 Highlights
+
+| Feature | Description |
+|:---|:---|
+| 🌌 Cinematic Galaxy | Immersive animated space environment |
+| ⚛️ Interactive 3D Object | Responsive quantum-inspired object with drag rotation |
+| 🪐 Cursor-Reactive Background | Interactive stars, particles, and orbital elements |
+| 💻 Technology Constellation | Floating 3D technology logos |
+| 🎨 Creative Showcase | AI image generation, poster design, and web design |
+| 🧠 AI/ML Projects | Intelligent applications and machine learning solutions |
+| 🛠️ Project Gallery | Interactive showcase of development projects |
+| 🏆 Achievements | International research presentation and other accomplishments |
+| 📜 Certifications | Technical certifications and internship credentials |
+| 📱 Responsive Design | Optimized for desktop, tablet, and mobile |
+| 📞 Direct Contact | Phone call, WhatsApp, email, and social profiles |
+
+## 🧑‍💻 About Me
+
+I'm a Computer Science and Engineering undergraduate specializing in **Artificial Intelligence and Machine Learning** at KPR Institute of Engineering and Technology.
+
+My interests include:
+
+- Artificial Intelligence and Machine Learning
+- Full-Stack Web Development
+- Cloud Computing and DevOps
+- AI-powered creative design
+- Prompt Engineering
+- Building practical software products
+
+Alongside development, I use prompt engineering to create AI-generated images, design posters, develop website concepts, and explore creative digital experiences.
+
+## 🧰 Tech Stack
+
+### Frontend
 
 <p>
-  <img src="https://skillicons.dev/icons?i=aws,gcp,docker,nginx,linux,githubactions,vercel" />
+  <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,html,css,tailwind,vite" alt="Frontend technologies" />
 </p>
 
-Databases & Tools
+### Backend & Programming
 
 <p>
-  <img src="https://skillicons.dev/icons?i=mongodb,postgres,sqlite,firebase,git,github,vscode" />
+  <img src="https://skillicons.dev/icons?i=python,java,c,nodejs,express,fastapi,flask" alt="Backend and programming technologies" />
 </p>
 
-🎨 Creative & AI Capabilities
+### AI, Machine Learning & 3D
 
-Creativity meets Prompt Engineering.
+<p>
+  <img src="https://skillicons.dev/icons?i=pytorch,sklearn,threejs" alt="AI, machine learning and 3D technologies" />
+</p>
 
-Apart from development, I use AI-assisted workflows and prompt engineering to create digital content and visual experiences.
+### Cloud & DevOps
 
-Creative Area
+<p>
+  <img src="https://skillicons.dev/icons?i=aws,gcp,docker,nginx,linux,githubactions,vercel" alt="Cloud and DevOps technologies" />
+</p>
 
-What I Do
+### Databases & Tools
 
-🖼️ AI Image Generation
+<p>
+  <img src="https://skillicons.dev/icons?i=mongodb,postgres,sqlite,firebase,git,github,vscode" alt="Databases and development tools" />
+</p>
 
-Generate creative visuals and AI-powered imagery
+## 🎨 Creative & AI Capabilities
 
-🎨 Poster Designing
+Beyond software engineering, I explore the creative side of artificial intelligence.
 
-Design event posters and promotional creatives
+| Area | Capabilities |
+|:---|:---|
+| AI Image Generation | AI-generated visuals and creative concepts |
+| Poster Designing | Event posters and promotional designs |
+| AI-Powered Web Design | Website concepts and UI design |
+| Prompt Engineering | Structured prompts and output refinement |
+| Creative Content | Visual storytelling and digital content |
 
-🌐 Web Designing
+## 🛰️ Featured Projects
 
-Create modern website concepts and UI designs
+### 1. UERI — Universal Emergency Response Infrastructure
 
-✨ Prompt Engineering
+An emergency response concept designed to improve emergency alerts, location tracking, and nearby community awareness.
 
-Develop structured prompts and refine AI-generated outputs
+### 2. HealthGuard AI
 
-💡 Creative Ideation
+A remote patient monitoring platform with patient and doctor dashboards, vital tracking, and AI-assisted health-risk insights.
 
-Transform ideas into visual concepts and digital experiences
+### 3. Prowider
 
-🏆 Achievements & Research
+A full-stack lead distribution platform designed to connect customers and service providers through structured lead management.
 
-🌍 International-Level Research Paper Selection & Presentation
+🔗 [Live Demo](https://prowider-rouge.vercel.app/)
 
-My research paper on Large Language Model (LLM) Quantization was selected and presented at an international-level research event.
+### 4. URL Guard
 
-The research covered important quantization techniques:
+An AI-assisted browser extension that classifies URLs into Safe, Suspicious, and Malicious categories.
 
-GPTQ
+### 5. EduPredict AI
 
-AWQ
+A machine learning application that predicts student performance using academic indicators.
 
-SmoothQuant
+### More Projects
+
+Explore additional projects and experiments on my GitHub:
+
+<p align="center">
+  <a href="https://github.com/Phantom-dcode?tab=repositories">
+    <img src="https://img.shields.io/badge/Explore%20All%20Projects-GitHub-181717?style=for-the-badge&logo=github" />
+  </a>
+</p>
+
+## 🏆 Research & Achievements
+
+### 🌍 International-Level Research Paper Selection & Presentation
+
+My research paper on **Large Language Model (LLM) Quantization**, covering techniques such as:
+
+- GPTQ
+- AWQ
+- SmoothQuant
+
+was selected and presented at an international-level research event.
 
 I have also participated in numerous technical and non-technical events, including paper presentations, project presentations, problem-solving competitions, and hackathons, along with winning cash prizes.
 
-📜 Certifications
+## 📜 Certifications
 
-Fortinet
+### Fortinet
+- NSE 1 – Introduction to Next Generation Firewall
+- NSE 2 – Cybersecurity and Cloud Fundamentals
 
-NSE 1 — Introduction to Next Generation Firewall
+### MongoDB
+- MongoDB Basics for Students
+- Search with MongoDB
+- Building AI-Powered Search with MongoDB
+- Agility and Velocity
+- Building AI Agents with MongoDB
 
-NSE 2 — Cybersecurity and Cloud Fundamentals
+### Codec Technologies
+- Cloud Computing Internship Completion
 
-MongoDB
+## ⚙️ Getting Started
 
-MongoDB Basics for Students
+Want to explore the portfolio locally?
 
-Search with MongoDB
+### Prerequisites
 
-Building AI-Powered Search with MongoDB
+- Git
+- A modern web browser
 
-Agility and Velocity
+### Installation
 
-Building AI Agents with MongoDB
+**1. Clone the repository**
 
-Codec Technologies
-
-Cloud Computing Internship Completion
-
-🎬 Interactive Experience
-
-The portfolio focuses on creating an engaging experience through:
-
-Interactive 3D object manipulation.
-
-Cursor-responsive particle movement.
-
-Animated orbital and quantum-inspired elements.
-
-Smooth scrolling and section transitions.
-
-Floating technology logos.
-
-Interactive hover and click effects.
-
-Animated text and professional role transitions.
-
-Responsive navigation and contact interactions.
-
-⚙️ Run Locally
-
-Prerequisites
-
-Git
-
-A modern web browser
-
-Visual Studio Code (recommended)
-
-Installation
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/Phantom-dcode/logeshkumarinfo.git
+```
 
-2. Navigate to the project directory
+**2. Navigate to the project directory**
 
+```bash
 cd logeshkumarinfo
+```
 
-3. Open the project
+**3. Open the portfolio**
 
-Open index.html directly in your browser.
+Open `index.html` in your browser.
 
-Alternatively, open the folder in Visual Studio Code and run it using the Live Server extension.
+Alternatively, use the VS Code Live Server extension to run the website locally.
 
-📁 Repository Structure
+## 📁 Project Structure
 
+```text
 logeshkumarinfo/
 │
 ├── index.html
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
+```
 
-Additional assets or files may be organized according to the current implementation.
+The repository structure may expand as additional assets and components are added.
 
-🌐 Connect With Me
-
-<p align="center">   <a href="mailto:blklogesh81@gmail.com">     <img src="https://img.shields.io/badge/Email-Contact%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />   </a>   <a href="https://github.com/Phantom-dcode">     <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github" />   </a>   <a href="https://www.linkedin.com/in/logesh-kumar-7a2a2535b/">     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />   </a>   <a href="https://www.hackerrank.com/profile/blklogesh81">     <img src="https://img.shields.io/badge/HackerRank-Visit-2EC866?style=for-the-badge&logo=hackerrank" />   </a> </p>
-
-<p align="center">   <a href="tel:+919524942757">     <img src="https://img.shields.io/badge/Phone-9524942757-25A55F?style=for-the-badge&logo=phone&logoColor=white" />   </a>   <a href="https://wa.me/919524942757">     <img src="https://img.shields.io/badge/WhatsApp-Message%20Me-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />   </a> </p>
-
-<p align="center">   📧 <strong>blklogesh81@gmail.com</strong>   <br/>   📞 <strong>+91 95249 42757</strong> </p>
+## 🌐 Connect With Me
 
 <p align="center">
-  <strong>Building beyond boundaries. Engineering with intelligence. Creating with imagination.</strong>
+  <a href="mailto:blklogesh81@gmail.com">
+    <img src="https://img.shields.io/badge/Email-Contact%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
+  </a>
+  <a href="https://github.com/Phantom-dcode">
+    <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://www.linkedin.com/in/logesh-kumar-7a2a2535b/">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />
+  </a>
+  <a href="https://www.hackerrank.com/profile/blklogesh81">
+    <img src="https://img.shields.io/badge/HackerRank-Visit-2EC866?style=for-the-badge&logo=hackerrank" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="tel:+919524942757">
+    📞 <strong>+91 95249 42757</strong>
+  </a>
+  <br/>
+  <a href="https://wa.me/919524942757?text=Hi%20Logesh%20Kumar%2C%20I%20came%20across%20your%20portfolio.">
+    <img src="https://img.shields.io/badge/WhatsApp-Chat%20With%20Me-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />
+  </a>
+</p>
+
+<p align="center">
+  📧 <strong>blklogesh81@gmail.com</strong>
+</p>
+
+---
+
+<p align="center">
+  <strong>Building intelligent solutions. Creating meaningful experiences. Exploring beyond boundaries.</strong>
 </p>
 
 <p align="center">
